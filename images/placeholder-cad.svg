@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="3D CAD and printing project placeholder image">
+  <rect width="640" height="400" fill="#16191f"/>
+  <rect x="0.5" y="0.5" width="639" height="399" fill="none" stroke="#2a2f38"/>
+  <g stroke="#4f8cff" stroke-width="2" fill="none" opacity="0.85">
+    <polygon points="320,90 420,150 420,250 320,310 220,250 220,150"/>
+    <line x1="320" y1="90" x2="320" y2="310"/>
+    <line x1="220" y1="150" x2="420" y2="150"/>
+    <line x1="220" y1="250" x2="420" y2="250"/>
+  </g>
+  <text x="320" y="345" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9aa1ac" text-anchor="middle">3D CAD &amp; PRINTING — render pending</text>
+</svg>

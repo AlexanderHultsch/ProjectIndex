@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Bug — ahultsch.com</title>
+  <meta name="description" content="Report a bug on any project — routes directly to the project's GitHub issue tracker.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-container">
+      <a href="index.html" class="site-logo">ahultsch<span>.com</span></a>
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark / light theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="site-container">
+      <article class="page-content">
+        <h1>Report a Bug</h1>
+        <p>
+          There's no bug-tracking backend here — every project already
+          has one on GitHub. Pick the project below and you'll land
+          directly on its "New Issue" page (opens in a new tab). If the
+          project has an issue template, it'll load automatically.
+        </p>
+      </article>
+      <ul class="bug-list" id="bug-report-list"></ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <span>&copy; 2026 Alex Hultsch</span>
+      <ul class="footer-links">
+        <li><a href="bug-report.html" aria-current="page">Report a Bug</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
