@@ -12,6 +12,10 @@
 
 html {
   color-scheme: dark;
+  /* Prevent iOS Safari from auto-boosting text size in narrow columns,
+     which can push fixed-width content past its container. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html[data-theme="light"] {
@@ -299,6 +303,18 @@ a.part-chip:hover {
   color: var(--color-text-muted);
 }
 
+/* Secondary chip: shown next to the category chip when a part has a
+   source repo separate from its primary (site/listing) link. */
+.part-chip-repo {
+  color: var(--color-text-muted);
+  border-style: dashed;
+}
+
+.part-chip-repo:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
 /* ---------------------------------------------------------------- */
 /* List / index view                                                 */
 /* ---------------------------------------------------------------- */
@@ -329,8 +345,7 @@ a.part-chip:hover {
   background: var(--color-bg-alt);
 }
 
-.projects-list tbody a,
-.projects-list tbody span {
+.projects-list tbody .cell-link {
   display: block;
   padding: var(--space-4) var(--space-3);
 }
@@ -339,13 +354,40 @@ a.part-chip:hover {
   color: var(--color-text-muted);
 }
 
-.projects-list tbody tr.is-disabled .col-description span::after {
+.projects-list tbody tr.is-disabled .col-description .cell-link::after {
   content: " — coming soon";
   opacity: 0.7;
 }
 
 .projects-list tbody tr.is-disabled .col-category {
   color: var(--color-text-muted);
+}
+
+/* Secondary "Repo" link inline next to the category cell's main link.
+   A wrapper div (not the <td> itself) takes the flex layout, so the
+   cell keeps normal table layout for column alignment. */
+.category-cell-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.category-cell-inner .cell-link {
+  flex: 1;
+}
+
+.repo-inline-link {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-2);
+  white-space: nowrap;
+}
+
+.repo-inline-link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .projects-list .col-no {
@@ -421,7 +463,9 @@ a.part-chip:hover {
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
   display: block;
+  max-width: 100%;
   overflow-wrap: anywhere;
+  word-break: break-word;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 

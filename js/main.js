@@ -53,22 +53,41 @@
 
     var activeCategory = "All";
 
-    /* A part with no link yet renders as inert text (class="is-disabled")
-       instead of a dead link — see .is-disabled in style.css for the
-       "coming soon" treatment. */
+    /* The primary destination for a part: its own link, or (if that's
+       empty) its repo — so a part with only a repo still gets a real
+       link instead of showing as disabled. */
+    function primaryHref(part) {
+      return part.link || part.repo_url || "";
+    }
+
+    /* True when there's a repo worth linking to *separately* from the
+       primary destination — i.e. the part has its own site/listing AND
+       a distinct source repo (e.g. Wine Cashing: live site + GitHub). */
+    function hasSeparateRepo(part) {
+      return Boolean(part.repo_url) && part.repo_url !== primaryHref(part);
+    }
+
+    /* A part with no link and no repo yet renders as inert text
+       (class="is-disabled") instead of a dead link — see .is-disabled
+       in style.css for the "coming soon" treatment. */
     function chipMarkup(part) {
-      if (part.link) {
-        return '<a class="part-chip" href="' + part.link + '" target="_blank" rel="noopener" data-category="' +
-          part.category + '">' + part.category + "</a>";
+      var href = primaryHref(part);
+      var html = href
+        ? '<a class="part-chip" href="' + href + '" target="_blank" rel="noopener" data-category="' + part.category + '">' + part.category + "</a>"
+        : '<span class="part-chip is-disabled" data-category="' + part.category + '">' + part.category + "</span>";
+      if (hasSeparateRepo(part)) {
+        html += '<a class="part-chip part-chip-repo" href="' + part.repo_url + '" target="_blank" rel="noopener" data-category="' +
+          part.category + '">Repo</a>';
       }
-      return '<span class="part-chip is-disabled" data-category="' + part.category + '">' + part.category + "</span>";
+      return html;
     }
 
     function cellMarkup(part, text) {
-      if (part.link) {
-        return '<a href="' + part.link + '" target="_blank" rel="noopener">' + text + "</a>";
+      var href = primaryHref(part);
+      if (href) {
+        return '<a class="cell-link" href="' + href + '" target="_blank" rel="noopener">' + text + "</a>";
       }
-      return "<span>" + text + "</span>";
+      return '<span class="cell-link">' + text + "</span>";
     }
 
     function cardMarkup(project) {
@@ -90,13 +109,18 @@
     function rowMarkup(project, part, mainNumber, subIndex) {
       var row = document.createElement("tr");
       var number = subIndex ? mainNumber + "." + subIndex : mainNumber;
+      var categoryCell = cellMarkup(part, part.category);
+      if (hasSeparateRepo(part)) {
+        categoryCell += '<a class="repo-inline-link" href="' + part.repo_url + '" target="_blank" rel="noopener">Repo</a>';
+      }
+      categoryCell = '<div class="category-cell-inner">' + categoryCell + "</div>";
       row.innerHTML =
         '<td class="col-no">' + cellMarkup(part, number) + "</td>" +
-        '<td class="col-category">' + cellMarkup(part, part.category) + "</td>" +
+        '<td class="col-category">' + categoryCell + "</td>" +
         '<td class="col-project">' + cellMarkup(part, project.title) + "</td>" +
         '<td class="col-description">' + cellMarkup(part, part.short_description) + "</td>";
       row.dataset.category = part.category;
-      if (!part.link) row.classList.add("is-disabled");
+      if (!primaryHref(part)) row.classList.add("is-disabled");
       return row;
     }
 
