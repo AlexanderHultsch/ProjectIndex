@@ -33,7 +33,7 @@ Most projects only have one `parts` entry:
   image: "images/my-project.png",
   parts: [
     {
-      category: "Websites", // "Websites" | "Code" | "3D CAD & Printing"
+      category: "Website", // "Website" | "Code" | "CAD"
       short_description: "One sentence for this part.",
       link: "https://example.com",
       repo_url: "https://github.com/AlexanderHultsch/my-new-project", // "" if none

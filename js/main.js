@@ -12,6 +12,15 @@
   var THEME_STORAGE_KEY = "ahultsch-theme";
 
   /* ---------------------------------------------------------------- */
+  /* Footer copyright year                                             */
+  /* ---------------------------------------------------------------- */
+  function initCopyrightYear() {
+    var el = document.getElementById("copyright-year");
+    if (!el) return;
+    el.textContent = new Date().getFullYear();
+  }
+
+  /* ---------------------------------------------------------------- */
   /* Theme toggle                                                      */
   /* ---------------------------------------------------------------- */
   function initThemeToggle() {
@@ -77,7 +86,7 @@
         : '<span class="part-chip is-disabled" data-category="' + part.category + '">' + part.category + "</span>";
       if (hasSeparateRepo(part)) {
         html += '<a class="part-chip part-chip-repo" href="' + part.repo_url + '" target="_blank" rel="noopener" data-category="' +
-          part.category + '">Repo</a>';
+          part.category + '">Code</a>';
       }
       return html;
     }
@@ -111,7 +120,7 @@
       var number = subIndex ? mainNumber + "." + subIndex : mainNumber;
       var categoryCell = cellMarkup(part, part.category);
       if (hasSeparateRepo(part)) {
-        categoryCell += '<a class="repo-inline-link" href="' + part.repo_url + '" target="_blank" rel="noopener">Repo</a>';
+        categoryCell += '<a class="repo-inline-link" href="' + part.repo_url + '" target="_blank" rel="noopener">Code</a>';
       }
       categoryCell = '<div class="category-cell-inner">' + categoryCell + "</div>";
       row.innerHTML =
@@ -235,6 +244,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initCopyrightYear();
     initThemeToggle();
     initProjects();
     initBugReportList();

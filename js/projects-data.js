@@ -28,7 +28,7 @@
                        link per part on the grid tile.
 
   Part fields (inside `parts`):
-    category          One of: "Websites", "Code", "3D CAD & Printing".
+    category          One of: "Website", "Code", "CAD".
                        Must match one of the CATEGORIES below exactly.
     short_description One sentence for this specific part, shown in the
                        list view's Description column.
@@ -45,7 +45,7 @@
                        once on the bug report page.
 */
 
-const CATEGORIES = ["Websites", "Code", "3D CAD & Printing"];
+const CATEGORIES = ["Website", "Code", "CAD"];
 
 const PROJECTS = [
   {
@@ -54,7 +54,7 @@ const PROJECTS = [
     image: "images/wine-cashing.svg",
     parts: [
       {
-        category: "Websites",
+        category: "Website",
         short_description: "A small web app for tracking and organizing a wine collection.",
         link: "https://winecashing.ahultsch.com/",
         repo_url: "https://github.com/AlexanderHultsch/WineCashing",
@@ -73,7 +73,7 @@ const PROJECTS = [
         repo_url: "https://github.com/AlexanderHultsch/AirQuality",
       },
       {
-        category: "3D CAD & Printing",
+        category: "CAD",
         short_description: "3D-printable enclosure for the sensor unit.",
         // No separate repo/listing for the enclosure yet — points at the
         // same repo as the Code part. Change this if the CAD files move
@@ -108,7 +108,7 @@ const PROJECTS = [
         repo_url: "https://github.com/AlexanderHultsch/SmartTank",
       },
       {
-        category: "3D CAD & Printing",
+        category: "CAD",
         short_description: "All mechanical parts — tracks, chassis, tower, suspension — designed to be 3D-printed at home.",
         // Same assumption as AirQuality's CAD part: reuses the code
         // repo until/unless the CAD files get their own home.
@@ -123,7 +123,7 @@ const PROJECTS = [
     image: "images/project-index.svg",
     parts: [
       {
-        category: "Websites",
+        category: "Website",
         short_description: "This very site — a curated index of everything Alex builds.",
         link: "https://ahultsch.com/",
         repo_url: "https://github.com/AlexanderHultsch/ProjectIndex",
@@ -136,7 +136,7 @@ const PROJECTS = [
     image: "images/gin-perium.svg",
     parts: [
       {
-        category: "Websites",
+        category: "Website",
         short_description: "A curated catalog and tasting companion for gin enthusiasts.",
         link: "",
         repo_url: "",
