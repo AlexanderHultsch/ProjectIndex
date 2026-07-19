@@ -23,18 +23,31 @@ images/               Project images (SVG placeholders until real screenshots/re
 
 ## Adding a project
 
-Edit `js/projects-data.js` and add one object to the `PROJECTS` array:
+Edit `js/projects-data.js` and add one object to the `PROJECTS` array.
+Most projects only have one `parts` entry:
 
 ```js
 {
   title: "My New Project",
-  category: "Websites", // "Websites" | "Code" | "3D CAD & Printing"
-  short_description: "One sentence.",
+  short_description: "One sentence describing the project as a whole.",
   image: "images/my-project.png",
-  primary_link: "https://example.com",
-  repo_url: "https://github.com/AlexanderHultsch/my-new-project", // "" if none
+  parts: [
+    {
+      category: "Websites", // "Websites" | "Code" | "3D CAD & Printing"
+      short_description: "One sentence for this part.",
+      link: "https://example.com",
+      repo_url: "https://github.com/AlexanderHultsch/my-new-project", // "" if none
+    },
+  ],
 }
 ```
+
+A project with multiple sides to it (e.g. firmware **and** a 3D-printed
+enclosure) just gets more than one entry in `parts` — one per category.
+It then automatically shows up as sub-numbered rows in the list view
+(e.g. "2.1", "2.2") and as multiple link chips on its grid tile. Leave
+`link` (and/or `repo_url`) as `""` for a part that isn't published
+yet — it renders as "coming soon" instead of a broken link.
 
 No HTML needs to change — the grid, the index/list view, and the bug
 report page all render from this array.

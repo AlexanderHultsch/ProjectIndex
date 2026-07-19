@@ -53,31 +53,50 @@
 
     var activeCategory = "All";
 
+    /* A part with no link yet renders as inert text (class="is-disabled")
+       instead of a dead link — see .is-disabled in style.css for the
+       "coming soon" treatment. */
+    function chipMarkup(part) {
+      if (part.link) {
+        return '<a class="part-chip" href="' + part.link + '" target="_blank" rel="noopener" data-category="' +
+          part.category + '">' + part.category + "</a>";
+      }
+      return '<span class="part-chip is-disabled" data-category="' + part.category + '">' + part.category + "</span>";
+    }
+
+    function cellMarkup(part, text) {
+      if (part.link) {
+        return '<a href="' + part.link + '" target="_blank" rel="noopener">' + text + "</a>";
+      }
+      return "<span>" + text + "</span>";
+    }
+
     function cardMarkup(project) {
-      var card = document.createElement("a");
+      var card = document.createElement("li");
       card.className = "project-card";
-      card.href = project.primary_link;
-      card.target = "_blank";
-      card.rel = "noopener";
-      card.dataset.category = project.category;
+      var partsHtml = project.parts.map(chipMarkup).join("");
       card.innerHTML =
         '<img class="project-image" src="' + project.image + '" alt="' + project.title + ' preview" loading="lazy">' +
         '<div class="project-body">' +
-        '<span class="project-category">' + project.category + "</span>" +
         "<h3>" + project.title + "</h3>" +
         "<p>" + project.short_description + "</p>" +
+        '<div class="project-parts">' + partsHtml + "</div>" +
         "</div>";
       return card;
     }
 
-    function rowMarkup(project, number) {
+    /* One row per part. Single-part projects get a plain number ("03");
+       multi-part projects get sub-numbers ("02.1", "02.2"). */
+    function rowMarkup(project, part, mainNumber, subIndex) {
       var row = document.createElement("tr");
-      row.dataset.category = project.category;
+      var number = subIndex ? mainNumber + "." + subIndex : mainNumber;
       row.innerHTML =
-        '<td class="col-no"><a href="' + project.primary_link + '" target="_blank" rel="noopener">' + String(number).padStart(2, "0") + "</a></td>" +
-        '<td class="col-category"><a href="' + project.primary_link + '" target="_blank" rel="noopener">' + project.category + "</a></td>" +
-        '<td class="col-project"><a href="' + project.primary_link + '" target="_blank" rel="noopener">' + project.title + "</a></td>" +
-        '<td class="col-description"><a href="' + project.primary_link + '" target="_blank" rel="noopener">' + project.short_description + "</a></td>";
+        '<td class="col-no">' + cellMarkup(part, number) + "</td>" +
+        '<td class="col-category">' + cellMarkup(part, part.category) + "</td>" +
+        '<td class="col-project">' + cellMarkup(part, project.title) + "</td>" +
+        '<td class="col-description">' + cellMarkup(part, part.short_description) + "</td>";
+      row.dataset.category = part.category;
+      if (!part.link) row.classList.add("is-disabled");
       return row;
     }
 
@@ -86,17 +105,25 @@
       listBody.innerHTML = "";
       PROJECTS.forEach(function (project, index) {
         grid.appendChild(cardMarkup(project));
-        listBody.appendChild(rowMarkup(project, index + 1));
+        var mainNumber = String(index + 1).padStart(2, "0");
+        project.parts.forEach(function (part, partIndex) {
+          var subIndex = project.parts.length > 1 ? partIndex + 1 : 0;
+          listBody.appendChild(rowMarkup(project, part, mainNumber, subIndex));
+        });
       });
       applyFilter();
     }
 
     function applyFilter() {
-      var cards = grid.querySelectorAll(".project-card");
-      var rows = listBody.querySelectorAll("tr");
-      [].concat([].slice.call(cards), [].slice.call(rows)).forEach(function (el) {
-        var match = activeCategory === "All" || el.dataset.category === activeCategory;
-        el.hidden = !match;
+      document.querySelectorAll(".part-chip").forEach(function (chip) {
+        chip.hidden = !(activeCategory === "All" || chip.dataset.category === activeCategory);
+      });
+      listBody.querySelectorAll("tr").forEach(function (row) {
+        row.hidden = !(activeCategory === "All" || row.dataset.category === activeCategory);
+      });
+      grid.querySelectorAll(".project-card").forEach(function (card) {
+        var anyVisible = card.querySelectorAll(".part-chip:not([hidden])").length > 0;
+        card.hidden = !anyVisible;
       });
     }
 
@@ -144,21 +171,42 @@
     var list = document.getElementById("bug-report-list");
     if (!list || typeof PROJECTS === "undefined") return;
 
-    var reportable = PROJECTS.filter(function (project) {
-      return Boolean(project.repo_url);
-    });
+    /* Group a project's parts by distinct repo_url, so parts that share
+       a repo (e.g. firmware + CAD files in one repo) only produce one
+       "New Issue" link instead of duplicates. */
+    function repoEntries(project) {
+      var entries = [];
+      var byUrl = {};
+      project.parts.forEach(function (part) {
+        if (!part.repo_url) return;
+        if (byUrl[part.repo_url]) {
+          byUrl[part.repo_url].categories.push(part.category);
+        } else {
+          var entry = { url: part.repo_url, categories: [part.category] };
+          byUrl[part.repo_url] = entry;
+          entries.push(entry);
+        }
+      });
+      return entries;
+    }
 
-    reportable.forEach(function (project) {
-      var item = document.createElement("li");
-      var link = document.createElement("a");
-      link.href = project.repo_url.replace(/\/$/, "") + "/issues/new";
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.innerHTML =
-        '<span class="bug-project-name">' + project.title + "</span>" +
-        '<span class="bug-project-category">' + project.category + "</span>";
-      item.appendChild(link);
-      list.appendChild(item);
+    PROJECTS.forEach(function (project) {
+      var entries = repoEntries(project);
+      var singleRepoForWholeProject = entries.length === 1;
+
+      entries.forEach(function (entry) {
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = entry.url.replace(/\/$/, "") + "/issues/new";
+        link.target = "_blank";
+        link.rel = "noopener";
+        var name = singleRepoForWholeProject ? project.title : project.title + " — " + entry.categories.join(" & ");
+        link.innerHTML =
+          '<span class="bug-project-name">' + name + "</span>" +
+          '<span class="bug-project-category">' + entry.categories.join(" & ") + "</span>";
+        item.appendChild(link);
+        list.appendChild(item);
+      });
     });
   }
 
