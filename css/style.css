@@ -303,18 +303,6 @@ a.part-chip:hover {
   color: var(--color-text-muted);
 }
 
-/* Secondary chip: shown next to the category chip when a part has a
-   source repo separate from its primary (site/listing) link. */
-.part-chip-repo {
-  color: var(--color-text-muted);
-  border-style: dashed;
-}
-
-.part-chip-repo:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
 /* ---------------------------------------------------------------- */
 /* List / index view                                                 */
 /* ---------------------------------------------------------------- */
@@ -369,25 +357,7 @@ a.part-chip:hover {
 .category-cell-inner {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-}
-
-.category-cell-inner .cell-link {
-  flex: 1;
-}
-
-.repo-inline-link {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  padding: 2px var(--space-2);
-  white-space: nowrap;
-}
-
-.repo-inline-link:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  gap: var(--space-3);
 }
 
 .projects-list .col-no {

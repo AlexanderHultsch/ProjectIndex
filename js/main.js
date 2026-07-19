@@ -85,7 +85,7 @@
         ? '<a class="part-chip" href="' + href + '" target="_blank" rel="noopener" data-category="' + part.category + '">' + part.category + "</a>"
         : '<span class="part-chip is-disabled" data-category="' + part.category + '">' + part.category + "</span>";
       if (hasSeparateRepo(part)) {
-        html += '<a class="part-chip part-chip-repo" href="' + part.repo_url + '" target="_blank" rel="noopener" data-category="' +
+        html += '<a class="part-chip" href="' + part.repo_url + '" target="_blank" rel="noopener" data-category="' +
           part.category + '">Code</a>';
       }
       return html;
@@ -120,7 +120,7 @@
       var number = subIndex ? mainNumber + "." + subIndex : mainNumber;
       var categoryCell = cellMarkup(part, part.category);
       if (hasSeparateRepo(part)) {
-        categoryCell += '<a class="repo-inline-link" href="' + part.repo_url + '" target="_blank" rel="noopener">Code</a>';
+        categoryCell += '<a class="cell-link" href="' + part.repo_url + '" target="_blank" rel="noopener">Code</a>';
       }
       categoryCell = '<div class="category-cell-inner">' + categoryCell + "</div>";
       row.innerHTML =
