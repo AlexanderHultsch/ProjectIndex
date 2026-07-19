@@ -138,8 +138,8 @@ const PROJECTS = [
       {
         category: "Website",
         short_description: "A curated catalog and tasting companion for gin enthusiasts.",
-        link: "",
-        repo_url: "",
+        link: "https://ginperium.ahultsch.com/",
+        repo_url: "https://github.com/AlexanderHultsch/GinPerium",
       },
     ],
   },
