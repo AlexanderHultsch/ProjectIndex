@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="AirQuality preview placeholder">
+  <rect width="640" height="400" fill="#16191f"/>
+  <rect x="0.5" y="0.5" width="639" height="399" fill="none" stroke="#2a2f38"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#4f8cff" opacity="0.85">
+    <text x="110" y="150">&gt; def run():</text>
+    <text x="140" y="178">pass</text>
+  </g>
+  <g stroke="#4f8cff" stroke-width="2" fill="none" opacity="0.85">
+    <polygon points="440,110 500,145 500,215 440,250 380,215 380,145"/>
+    <line x1="440" y1="110" x2="440" y2="250"/>
+    <line x1="380" y1="145" x2="500" y2="145"/>
+    <line x1="380" y1="215" x2="500" y2="215"/>
+  </g>
+  <text x="320" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9aa1ac" text-anchor="middle">AIRQUALITY — screenshot pending</text>
+</svg>

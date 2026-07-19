@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Code project placeholder image">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="PiMultiServiceServer preview placeholder">
   <rect width="640" height="400" fill="#16191f"/>
   <rect x="0.5" y="0.5" width="639" height="399" fill="none" stroke="#2a2f38"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#4f8cff" opacity="0.85">
@@ -6,5 +6,5 @@
     <text x="170" y="180">pass</text>
     <text x="140" y="210">&gt; import os</text>
   </g>
-  <text x="320" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9aa1ac" text-anchor="middle">CODE — screenshot pending</text>
+  <text x="320" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9aa1ac" text-anchor="middle">PIMULTISERVICESERVER — screenshot pending</text>
 </svg>

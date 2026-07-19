@@ -421,6 +421,7 @@ a.part-chip:hover {
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
   display: block;
+  overflow-wrap: anywhere;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
@@ -545,5 +546,25 @@ a.part-chip:hover {
 
   .projects-list .col-description {
     display: none;
+  }
+
+  .contact-links a {
+    font-size: var(--text-base);
+  }
+
+  .projects-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+  }
+
+  .view-toggle {
+    align-self: flex-start;
   }
 }

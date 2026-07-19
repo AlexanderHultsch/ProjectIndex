@@ -15,8 +15,12 @@
     short_description One sentence describing the project as a whole,
                        shown on the grid tile.
     image             Path to a screenshot/photo (relative to site root).
-                       Replace the placeholder SVGs in /images once real
-                       screenshots or renders are ready.
+                       Naming convention: images/<slug>.<ext>, where
+                       <slug> is the project title, lowercased and
+                       hyphenated (e.g. "PiMultiServiceServer" ->
+                       "pi-multi-service-server"). To swap in a real
+                       photo, just replace that file — same name, keep
+                       or update the extension here to match.
     parts             Array of at least one part (see below). A project
                        with one part is shown as a single row/link. A
                        project with multiple parts gets sub-numbered in
@@ -47,7 +51,7 @@ const PROJECTS = [
   {
     title: "Wine Cashing",
     short_description: "A small web app for tracking and organizing a wine collection.",
-    image: "images/placeholder-websites.svg",
+    image: "images/wine-cashing.svg",
     parts: [
       {
         category: "Websites",
@@ -60,7 +64,7 @@ const PROJECTS = [
   {
     title: "AirQuality",
     short_description: "Air quality monitoring — sensor firmware plus a 3D-printed enclosure.",
-    image: "images/placeholder-code.svg",
+    image: "images/air-quality.svg",
     parts: [
       {
         category: "Code",
@@ -82,7 +86,7 @@ const PROJECTS = [
   {
     title: "PiMultiServiceServer",
     short_description: "The infrastructure running the Raspberry Pi that hosts these projects.",
-    image: "images/placeholder-code.svg",
+    image: "images/pi-multi-service-server.svg",
     parts: [
       {
         category: "Code",
@@ -94,18 +98,18 @@ const PROJECTS = [
   },
   {
     title: "SmartTank",
-    short_description: "Tank level monitoring — firmware/software plus 3D-printed mounting hardware.",
-    image: "images/placeholder-code.svg",
+    short_description: "A small RC tank — Bluetooth Xbox-controller control, a live camera on a movable tower, and every mechanical part 3D-printable at home.",
+    image: "images/smart-tank.svg",
     parts: [
       {
         category: "Code",
-        short_description: "Firmware and monitoring software for the tank sensor.",
+        short_description: "Bluetooth control via an Xbox controller, plus a live camera stream from the movable tower.",
         link: "https://github.com/AlexanderHultsch/SmartTank",
         repo_url: "https://github.com/AlexanderHultsch/SmartTank",
       },
       {
         category: "3D CAD & Printing",
-        short_description: "CAD files for 3D-printed tank mounting hardware.",
+        short_description: "All mechanical parts — tracks, chassis, tower, suspension — designed to be 3D-printed at home.",
         // Same assumption as AirQuality's CAD part: reuses the code
         // repo until/unless the CAD files get their own home.
         link: "https://github.com/AlexanderHultsch/SmartTank",
@@ -116,7 +120,7 @@ const PROJECTS = [
   {
     title: "ProjectIndex",
     short_description: "This very site — a curated index of everything Alex builds.",
-    image: "images/placeholder-websites.svg",
+    image: "images/project-index.svg",
     parts: [
       {
         category: "Websites",
@@ -129,7 +133,7 @@ const PROJECTS = [
   {
     title: "GinPerium",
     short_description: "A curated catalog and tasting companion for gin enthusiasts.",
-    image: "images/placeholder-websites.svg",
+    image: "images/gin-perium.svg",
     parts: [
       {
         category: "Websites",
@@ -142,7 +146,7 @@ const PROJECTS = [
   {
     title: "Spotipy",
     short_description: "A small tool built on top of the Spotify API.",
-    image: "images/placeholder-code.svg",
+    image: "images/spotipy.svg",
     parts: [
       {
         category: "Code",

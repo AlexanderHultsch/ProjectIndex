@@ -18,7 +18,7 @@ css/style.css         Layout & components, reads tokens.css only
 js/projects-data.js   Single source of truth for all projects
 js/theme-init.js      Applies saved/system theme before first paint (flash prevention)
 js/main.js            Theme toggle, grid/list rendering, filters, bug-report list
-images/               Project images (SVG placeholders until real screenshots/renders exist)
+images/               Project images, one file per project (see "Updating a project's picture")
 ```
 
 ## Adding a project
@@ -52,6 +52,21 @@ yet — it renders as "coming soon" instead of a broken link.
 No HTML needs to change — the grid, the index/list view, and the bug
 report page all render from this array.
 
+## Updating a project's picture
+
+Every project has its own image file in `images/`, named after its
+title in lowercase-with-hyphens ("PiMultiServiceServer" ->
+`pi-multi-service-server.svg`). Each project has its own file on
+purpose — nothing is shared between projects, so replacing one
+picture can never accidentally change another project's tile.
+
+To swap in a real screenshot or render: replace that file with your
+new image, keeping the same filename. If your new file has a
+different extension (e.g. swapping `wine-cashing.svg` for
+`wine-cashing.jpg`), update the one matching `image:` line in
+`js/projects-data.js` to match — that's the only place the filename
+is referenced.
+
 ## Changing the look
 
 Edit `css/tokens.css` only. It's the single file with every color,
@@ -59,6 +74,27 @@ font, spacing, and radius value used across the site.
 
 ## Deploy
 
-This repo is cloned to `sites/main/` on the Pi behind Caddy's
-`file_server` (see the `PiMultiServiceServer` infra repo). Deploying an
-update is `git pull` on the Pi — no container, no build step.
+This repo is served from `sites/main/` on the Pi behind Caddy's
+`file_server` (see the `PiMultiServiceServer` infra repo).
+
+**Important:** `sites/main/` must be its own, separate git clone of
+*this* repo — not a folder living inside the `PiMultiServiceServer`
+checkout. If it's the latter, `git pull` there silently pulls the
+infra repo instead and the site never updates. One-time setup on the
+Pi:
+
+```bash
+cd ~/pi-server            # PiMultiServiceServer checkout
+echo "sites/main/" >> .gitignore   # if not already ignored
+git clone https://github.com/AlexanderHultsch/ProjectIndex.git sites/main
+```
+
+After that, deploying an update is just:
+
+```bash
+cd ~/pi-server/sites/main && git pull origin main
+```
+
+No container, no build step, no Caddy restart needed. (This setup
+step should really live in the `PiMultiServiceServer` repo's own docs —
+see its README for the canonical "adding a site" instructions.)
