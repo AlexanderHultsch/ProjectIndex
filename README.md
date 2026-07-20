@@ -4,6 +4,22 @@ Static homepage for ahultsch.com: a curated index of Alex's projects
 (websites, code, 3D CAD & printing). Plain HTML/CSS/vanilla JS, no
 build step, no backend, no third-party scripts.
 
+See `SPECIFICATION.md` for the full concept/spec this repo implements,
+and `CLAUDE.md` for repo-specific working rules.
+
+## Standards
+
+This repo (the static homepage itself) has no Dockerfile, no server,
+no database — that's a deliberate choice, not an oversight.
+
+The *other* projects linked from this homepage (GinPerium, Wine
+Cashing, SmartTank's web component, future apps) run as their own
+Docker containers on the Pi and follow a separate, binding contract
+(Dockerfile, `PORT`/`DB_PATH` env vars, `.env.example`, admin-seed
+convention, etc.) so the Pi's install tooling can treat every site the
+same way. Full text and the reasoning for ProjectIndex's exemption
+live in `SPECIFICATION.md` (§13) and `CLAUDE.md`.
+
 ## Structure
 
 ```
