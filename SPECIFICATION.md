@@ -178,8 +178,11 @@ null Backend, null Angriffsfläche.
 - **Typografie/Stimmung:** Minimalistisch, dunkel, Developer-Ästhetik.
 - **Responsive:** Mobile-first.
 - **App-Icon:** Platzhalter "AH"-Monogramm, Akzentblau auf weißem
-  Grund (`images/favicon.svg` + generierte PNGs/Manifest für
-  Desktop-Favicon, iOS-Home-Screen, Android/PWA).
+  Grund. `images/favicon.svg` (+ PNG-Fallbacks) für den Browser-Tab,
+  `/apple-touch-icon.png` (im Repo-Root, absolut verlinkt — iOS sucht
+  dort zuverlässig) fürs iOS-Homescreen-Icon. Bewusst kein
+  `site.webmanifest`/PWA-Standalone-Modus — die Seite soll normal in
+  Safari/Chrome öffnen, kein App-artiges Verhalten.
 
 ---
 
