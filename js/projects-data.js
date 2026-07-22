@@ -50,12 +50,12 @@ const CATEGORIES = ["Website", "Code", "CAD"];
 const PROJECTS = [
   {
     title: "Wine Cashing",
-    short_description: "A small web app for tracking and organizing a wine collection.",
+    short_description: "A real-world treasure hunt where the reward is a bottle of wine. Create your own wine routes, invite friends with a share code, and use the bottle-shaped compass, distance indicator, and hints to track down hidden bottles together.",
     image: "images/wine-cashing.svg",
     parts: [
       {
         category: "Website",
-        short_description: "A small web app for tracking and organizing a wine collection.",
+        short_description: "A real-world treasure hunt where the reward is a bottle of wine. Create your own wine routes, invite friends with a share code, and use the bottle-shaped compass, distance indicator, and hints to track down hidden bottles together.",
         link: "https://winecashing.ahultsch.com/",
         repo_url: "https://github.com/AlexanderHultsch/WineCashing",
       },
@@ -63,7 +63,7 @@ const PROJECTS = [
   },
   {
     title: "AirQuality",
-    short_description: "Air quality monitoring — sensor firmware plus a 3D-printed enclosure.",
+    short_description: "A smart Raspberry Pi-powered air quality monitor built with industrial-grade sensors and a custom 3D-printed enclosure. It measures everything from CO₂ and particulate matter to VOCs, temperature, and humidity, while continuously analyzing trends, displaying live ratings, and warning when air quality drops.",
     image: "images/air-quality.svg",
     parts: [
       {
@@ -119,12 +119,12 @@ const PROJECTS = [
   },
   {
     title: "ProjectIndex",
-    short_description: "This very site — a curated index of everything Alex builds.",
+    short_description: "The website you're looking at right now. It brings all of my projects together in one place, making them easy to browse, explore, and discover—whether it's a web app, a script, or something that came off a 3D printer.",
     image: "images/project-index.svg",
     parts: [
       {
         category: "Website",
-        short_description: "This very site — a curated index of everything Alex builds.",
+        short_description: "The website you're looking at right now. It brings all of my projects together in one place, making them easy to browse, explore, and discover—whether it's a web app, a script, or something that came off a 3D printer.",
         link: "https://ahultsch.com/",
         repo_url: "https://github.com/AlexanderHultsch/ProjectIndex",
       },
@@ -132,12 +132,12 @@ const PROJECTS = [
   },
   {
     title: "GinPerium",
-    short_description: "A curated catalog and tasting companion for gin enthusiasts.",
+    short_description: "A personal gin collection manager for discovering, rating, and organizing every bottle on the shelf. Keep tasting notes, get flavor-based recommendations, and find the perfect serve with suggested tonics and garnishes. Built for my own collection, but available for anyone who wants to start theirs.",
     image: "images/gin-perium.svg",
     parts: [
       {
         category: "Website",
-        short_description: "A curated catalog and tasting companion for gin enthusiasts.",
+        short_description: "A personal gin collection manager for discovering, rating, and organizing every bottle on the shelf. Keep tasting notes, get flavor-based recommendations, and find the perfect serve with suggested tonics and garnishes. Built for my own collection, but available for anyone who wants to start theirs.",
         link: "https://ginperium.ahultsch.com/",
         repo_url: "https://github.com/AlexanderHultsch/GinPerium",
       },
@@ -145,12 +145,12 @@ const PROJECTS = [
   },
   {
     title: "Spotipy",
-    short_description: "A small tool built on top of the Spotify API.",
+    short_description: "A festival companion that automatically keeps your Spotify playlists up to date. It extracts artists from festival websites, matches them on Spotify, adds their top tracks to an existing playlist, and avoids duplicates—so your festival soundtrack is always ready.",
     image: "images/spotipy.svg",
     parts: [
       {
         category: "Code",
-        short_description: "A small tool built on top of the Spotify API.",
+        short_description: "A festival companion that automatically keeps your Spotify playlists up to date. It extracts artists from festival websites, matches them on Spotify, adds their top tracks to an existing playlist, and avoids duplicates—so your festival soundtrack is always ready.",
         link: "",
         repo_url: "",
       },
