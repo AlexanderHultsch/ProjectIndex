@@ -156,4 +156,17 @@ const PROJECTS = [
       },
     ],
   },
+  {
+    title: "Tipsy Trails",
+    short_description: "A location-based exploration game for Karlsruhe. The whole city starts hidden under fog—you clear it by walking through it. Bars stay invisible until you come within 100 m, then they're yours forever: check in, stay 20 minutes, and you've mastered one. Track how much of each district and the city as a whole you've uncovered.",
+    image: "images/tipsy-trails.svg",
+    parts: [
+      {
+        category: "Website",
+        short_description: "A location-based exploration game for Karlsruhe. The whole city starts hidden under fog—you clear it by walking through it. Bars stay invisible until you come within 100 m, then they're yours forever: check in, stay 20 minutes, and you've mastered one. Track how much of each district and the city as a whole you've uncovered.",
+        link: "https://tipsy-trails.ahultsch.com/",
+        repo_url: "https://github.com/AlexanderHultsch/Tipsy-Trails",
+      },
+    ],
+  },
 ];
