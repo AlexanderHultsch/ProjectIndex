@@ -1,8 +1,9 @@
-# Spezifikation: Startseite ahultsch.com (v1.1)
+# Spezifikation: Startseite ahultsch.com (v1.2)
 
 > **Status:** Umgesetzt. v1.0 war das ursprüngliche Konzept vor der
 > Implementierung; v1.1 fügt den ökosystemweiten Standard für die
-> anderen (dynamischen) Projekt-Repos hinzu (Abschnitt 13).
+> anderen (dynamischen) Projekt-Repos hinzu (Abschnitt 13); v1.2 fügt
+> das Status-Badge pro Projekt hinzu (Abschnitt 6.2/6.5).
 > **Kontext:** Ersetzt den Platzhalter in `sites/main/index.html` des
 > Infrastruktur-Repos `PiMultiServiceServer`. Diese Datei ist die
 > maßgebliche Quelle der Wahrheit für dieses Repo — siehe auch
@@ -108,7 +109,13 @@ Nur minimale Effekte (schlank, aber schön).
 ### 6.2 Grid-Ansicht
 - Kacheln mit Bild pro Projekt (Platzhalter-SVGs bis echte Screenshots
   existieren)
-- Pro Kachel: Projektname, Kategorie-Chip(s), Bild
+- Pro Kachel: Projektname, Kategorie-Chip(s), Bild, Status-Badge
+- **Status-Badge** (v1.2): kleines Label oben rechts auf dem Kachelbild,
+  farbiger Punkt + Text. Drei Zustände: `Stable` (fertig, läuft, keine
+  aktive Arbeit geplant), `Active` (wird gerade bearbeitet), `Paused`
+  (unfertig, bewusst pausiert). Erscheint auch in der List-Ansicht neben
+  dem Projektnamen — bei mehrteiligen Projekten nur in der ersten Zeile,
+  nicht pro Unternummer. Farben sind Tokens (`--color-status-*`)
 - Klick auf Kachel-Chip → externer Link (Subdomain, GitHub-Repo, oder
   anderer Hosting-Ort, je nach Projekt)
 - Ein Projekt kann mehrere Teile in unterschiedlichen Kategorien haben
@@ -132,7 +139,11 @@ Filterleiste) vereinheitlicht.)
 ### 6.5 Projekt-Datenschema (konzeptionell)
 Siehe `js/projects-data.js` (Kommentar-Header dort ist die
 maßgebliche, aktuelle Feld-Referenz). Kurzfassung:
-- Projekt: `title`, `short_description`, `image`, `parts[]`
+- Projekt: `title`, `status` (`Stable` | `Active` | `Paused`, optional),
+  `short_description`, `image`, `parts[]`
+- Die Array-Reihenfolge in `PROJECTS` bestimmt die Anzeige-Reihenfolge
+  (Kacheln, Listenzeilen, laufende Nummern). Umsortieren = Einträge in
+  der Datei verschieben, sonst nichts.
 - Teil (`parts[]`): `category` (`Website` | `Code` | `CAD`),
   `short_description`, `link`, `repo_url`
 - Ein Teil ohne `link`/`repo_url` (`""`) wird als "coming soon"

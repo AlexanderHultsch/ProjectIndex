@@ -99,12 +99,25 @@
       return '<span class="cell-link">' + text + "</span>";
     }
 
+    /* Status badge ("Stable" / "Active" / "Paused"). Projects without a
+       recognised status simply get no badge, so the site keeps working
+       if the field is missing or misspelled in projects-data.js. */
+    function statusMarkup(project) {
+      var status = project.status;
+      if (!status) return "";
+      if (typeof STATUSES !== "undefined" && STATUSES.indexOf(status) === -1) return "";
+      return '<span class="project-status status-' + status.toLowerCase() + '">' + status + "</span>";
+    }
+
     function cardMarkup(project) {
       var card = document.createElement("li");
       card.className = "project-card";
       var partsHtml = project.parts.map(chipMarkup).join("");
       card.innerHTML =
+        '<div class="project-media">' +
         '<img class="project-image" src="' + project.image + '" alt="' + project.title + ' preview" loading="lazy">' +
+        statusMarkup(project) +
+        "</div>" +
         '<div class="project-body">' +
         "<h3>" + project.title + "</h3>" +
         "<p>" + project.short_description + "</p>" +
@@ -123,10 +136,16 @@
         categoryCell += '<a class="cell-link" href="' + part.repo_url + '" target="_blank" rel="noopener">Code</a>';
       }
       categoryCell = '<div class="category-cell-inner">' + categoryCell + "</div>";
+      /* Status badge only on a project's first row, so a multi-part
+         project doesn't repeat it on every sub-numbered row. */
+      var projectCell = cellMarkup(part, project.title);
+      if (!subIndex || subIndex === 1) {
+        projectCell = '<div class="project-cell-inner">' + projectCell + statusMarkup(project) + "</div>";
+      }
       row.innerHTML =
         '<td class="col-no">' + cellMarkup(part, number) + "</td>" +
         '<td class="col-category">' + categoryCell + "</td>" +
-        '<td class="col-project">' + cellMarkup(part, project.title) + "</td>" +
+        '<td class="col-project">' + projectCell + "</td>" +
         '<td class="col-description">' + cellMarkup(part, part.short_description) + "</td>";
       row.dataset.category = part.category;
       if (!primaryHref(part)) row.classList.add("is-disabled");

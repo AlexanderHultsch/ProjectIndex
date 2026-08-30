@@ -252,12 +252,64 @@ a {
   transform: translateY(-2px);
 }
 
+/* Wrapper so the status badge can sit on top of the tile image. */
+.project-media {
+  position: relative;
+}
+
 .project-card .project-image {
   aspect-ratio: 16 / 10;
   width: 100%;
   object-fit: cover;
   background: var(--color-bg-elevated);
   border-bottom: 1px solid var(--color-border);
+}
+
+/* ---------------------------------------------------------------- */
+/* Project status badge (Stable / Active / Paused)                   */
+/* ---------------------------------------------------------------- */
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-status-bg);
+  white-space: nowrap;
+}
+
+/* The coloured dot carries the status; the label stays readable. */
+.project-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.project-media .project-status {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.status-stable {
+  color: var(--color-status-stable);
+}
+
+.status-active {
+  color: var(--color-status-active);
+}
+
+.status-paused {
+  color: var(--color-status-paused);
 }
 
 .project-card .project-body {
@@ -375,6 +427,19 @@ a.part-chip:hover {
 
 .projects-list .col-project {
   font-weight: 600;
+}
+
+/* Same badge in the list view, inline next to the project name.
+   No background here — it isn't sitting on an image. */
+.project-cell-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.projects-list .project-status {
+  background: transparent;
+  font-weight: 400;
 }
 
 .projects-list .col-description {

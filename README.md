@@ -45,6 +45,7 @@ Most projects only have one `parts` entry:
 ```js
 {
   title: "My New Project",
+  status: "Active", // "Stable" | "Active" | "Paused"
   short_description: "One sentence describing the project as a whole.",
   image: "images/my-project.png",
   parts: [
@@ -57,6 +58,22 @@ Most projects only have one `parts` entry:
   ],
 }
 ```
+
+**Ordering:** the order of entries in `PROJECTS` is the order shown on
+the site — grid tiles, list rows, and the running numbers. To reorder,
+move whole entries around in that file.
+
+**Status badge:** `status` shows a small badge on the tile (and next to
+the name in the list view):
+
+| Value | Meaning |
+|---|---|
+| `Stable` | Finished — it runs, no active work planned |
+| `Active` | Currently being worked on |
+| `Paused` | Unfinished, deliberately on hold |
+
+Leave the field out entirely for no badge. The three badge colours are
+tokens (`--color-status-*`) in `css/tokens.css`.
 
 A project with multiple sides to it (e.g. firmware **and** a 3D-printed
 enclosure) just gets more than one entry in `parts` — one per category.
