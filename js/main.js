@@ -99,14 +99,17 @@
       return '<span class="cell-link">' + text + "</span>";
     }
 
-    /* Status badge ("Stable" / "Active" / "Paused"). Projects without a
+    /* Status badge ("Stable" / "In Progress" / "On Hold"). Projects without a
        recognised status simply get no badge, so the site keeps working
        if the field is missing or misspelled in projects-data.js. */
     function statusMarkup(project) {
       var status = project.status;
       if (!status) return "";
       if (typeof STATUSES !== "undefined" && STATUSES.indexOf(status) === -1) return "";
-      return '<span class="project-status status-' + status.toLowerCase() + '">' + status + "</span>";
+      /* "In Progress" -> "in-progress": a raw space would split this
+         into two class names and the colour rule would never match. */
+      var slug = status.toLowerCase().replace(/\s+/g, "-");
+      return '<span class="project-status status-' + slug + '">' + status + "</span>";
     }
 
     function cardMarkup(project) {

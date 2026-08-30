@@ -45,7 +45,7 @@ Most projects only have one `parts` entry:
 ```js
 {
   title: "My New Project",
-  status: "Active", // "Stable" | "Active" | "Paused"
+  status: "In Progress", // "Stable" | "In Progress" | "On Hold"
   short_description: "One sentence describing the project as a whole.",
   image: "images/my-project.png",
   parts: [
@@ -69,8 +69,8 @@ the name in the list view):
 | Value | Meaning |
 |---|---|
 | `Stable` | Finished — it runs, no active work planned |
-| `Active` | Currently being worked on |
-| `Paused` | Unfinished, deliberately on hold |
+| `In Progress` | Currently being worked on |
+| `On Hold` | Unfinished, deliberately paused |
 
 Leave the field out entirely for no badge. The three badge colours are
 tokens (`--color-status-*`) in `css/tokens.css`.

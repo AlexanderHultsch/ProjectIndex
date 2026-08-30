@@ -31,13 +31,13 @@
   --color-accent: #4f8cff;
   --color-accent-contrast: #0e1013;
 
-  /* Project status badge (Stable / Active / Paused).
+  /* Project status badge (Stable / In Progress / On Hold).
      Kept deliberately muted — one extra hue only, so the palette stays
      reduced. --color-status-bg sits behind the badge on the tile image,
      so it must stay opaque enough to read over a real screenshot. */
   --color-status-stable: #5ec27a;
-  --color-status-active: #4f8cff;
-  --color-status-paused: #9aa1ac;
+  --color-status-in-progress: #4f8cff;
+  --color-status-on-hold: #9aa1ac;
   --color-status-bg: rgba(14, 16, 19, 0.82);
 
   /* ---- Typography ---- */
@@ -95,7 +95,7 @@
   --color-accent-contrast: #ffffff;
 
   --color-status-stable: #2e9e55;
-  --color-status-active: #2f6fed;
-  --color-status-paused: #5a6270;
+  --color-status-in-progress: #2f6fed;
+  --color-status-on-hold: #5a6270;
   --color-status-bg: rgba(255, 255, 255, 0.9);
 }

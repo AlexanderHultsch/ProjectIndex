@@ -17,13 +17,13 @@
 
   Project fields:
     title             Project name, shown once per project (tile / list rows).
-    status            One of: "Stable", "Active", "Paused".
+    status            One of: "Stable", "In Progress", "On Hold".
                        Must match one of the STATUSES below exactly.
                        Shown as a small badge on the grid tile and next
                        to the project name in the list view:
-                         Stable — finished; it runs, no active work planned
-                         Active — currently being worked on
-                         Paused — unfinished, deliberately on hold
+                         Stable      — finished; it runs, no active work planned
+                         In Progress — currently being worked on
+                         On Hold     — unfinished, deliberately paused
                        Leave the field out entirely to show no badge.
     short_description One sentence describing the project as a whole,
                        shown on the grid tile.
@@ -61,12 +61,12 @@
 
 const CATEGORIES = ["Website", "Code", "CAD"];
 
-const STATUSES = ["Stable", "Active", "Paused"];
+const STATUSES = ["Stable", "In Progress", "On Hold"];
 
 const PROJECTS = [
   {
     title: "Tipsy Trails",
-    status: "Active",
+    status: "In Progress",
     short_description: "A location-based exploration game for Karlsruhe. The whole city starts hidden under fog—you clear it by walking through it. Bars stay invisible until you come within 100 m, then they're yours forever: check in, stay 20 minutes, and you've mastered one. Track how much of each district and the city as a whole you've uncovered.",
     image: "images/tipsy-trails.svg",
     parts: [
@@ -80,7 +80,7 @@ const PROJECTS = [
   },
   {
     title: "Wine Cashing",
-    status: "Active",
+    status: "In Progress",
     short_description: "A real-world treasure hunt where the reward is a bottle of wine. Create your own wine routes, invite friends with a share code, and use the bottle-shaped compass, distance indicator, and hints to track down hidden bottles together.",
     image: "images/wine-cashing.svg",
     parts: [
@@ -94,7 +94,7 @@ const PROJECTS = [
   },
   {
     title: "Bring2Bring!",
-    status: "Active",
+    status: "In Progress",
     short_description: "A private digital cookbook that turns recipes into shopping lists. Choose your servings, send the correctly scaled ingredients to Bring! with one tap, and keep all your favorite dishes in one place.",
     image: "images/bring2bring.svg",
     parts: [
@@ -122,7 +122,7 @@ const PROJECTS = [
   },
   {
     title: "SmartTank",
-    status: "Paused",
+    status: "On Hold",
     short_description: "A small RC tank — Bluetooth Xbox-controller control, a live camera on a movable tower, and every mechanical part 3D-printable at home.",
     image: "images/smart-tank.svg",
     parts: [
@@ -144,7 +144,7 @@ const PROJECTS = [
   },
   {
     title: "AirQuality",
-    status: "Paused",
+    status: "On Hold",
     short_description: "A smart Raspberry Pi-powered air quality monitor built with industrial-grade sensors and a custom 3D-printed enclosure. It measures everything from CO₂ and particulate matter to VOCs, temperature, and humidity, while continuously analyzing trends, displaying live ratings, and warning when air quality drops.",
     image: "images/air-quality.svg",
     parts: [
@@ -195,7 +195,7 @@ const PROJECTS = [
   },
   {
     title: "Spotipy",
-    status: "Paused",
+    status: "On Hold",
     short_description: "A festival companion that automatically keeps your Spotify playlists up to date. It extracts artists from festival websites, matches them on Spotify, adds their top tracks to an existing playlist, and avoids duplicates—so your festival soundtrack is always ready.",
     image: "images/spotipy.svg",
     parts: [

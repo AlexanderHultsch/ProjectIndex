@@ -112,8 +112,8 @@ Nur minimale Effekte (schlank, aber schön).
 - Pro Kachel: Projektname, Kategorie-Chip(s), Bild, Status-Badge
 - **Status-Badge** (v1.2): kleines Label oben rechts auf dem Kachelbild,
   farbiger Punkt + Text. Drei Zustände: `Stable` (fertig, läuft, keine
-  aktive Arbeit geplant), `Active` (wird gerade bearbeitet), `Paused`
-  (unfertig, bewusst pausiert). Erscheint auch in der List-Ansicht neben
+  aktive Arbeit geplant), `In Progress` (wird gerade bearbeitet),
+  `On Hold` (unfertig, bewusst pausiert). Erscheint auch in der List-Ansicht neben
   dem Projektnamen — bei mehrteiligen Projekten nur in der ersten Zeile,
   nicht pro Unternummer. Farben sind Tokens (`--color-status-*`)
 - Klick auf Kachel-Chip → externer Link (Subdomain, GitHub-Repo, oder
@@ -125,7 +125,10 @@ Nur minimale Effekte (schlank, aber schön).
   Chip), identisch gestaltet.
 
 ### 6.3 Index/List-Ansicht
-- Tabellarisch: **No. — Category — Project — Description**
+- Tabellarisch: **No. — Category — Project — Status — Description**
+  (Status hat seit v1.2 eine eigene Spalte, damit die Badges fluchten;
+  die Tabelle scrollt auf schmalen Displays in einem eigenen Container,
+  statt die Seite seitwärts zu schieben.)
 - Fortlaufende Nummerierung über alle Projekte hinweg. Projekte mit
   mehreren Teilen bekommen Dezimal-Unternummern (z. B. `02.1`, `02.2`).
 
@@ -139,7 +142,7 @@ Filterleiste) vereinheitlicht.)
 ### 6.5 Projekt-Datenschema (konzeptionell)
 Siehe `js/projects-data.js` (Kommentar-Header dort ist die
 maßgebliche, aktuelle Feld-Referenz). Kurzfassung:
-- Projekt: `title`, `status` (`Stable` | `Active` | `Paused`, optional),
+- Projekt: `title`, `status` (`Stable` | `In Progress` | `On Hold`, optional),
   `short_description`, `image`, `parts[]`
 - Die Array-Reihenfolge in `PROJECTS` bestimmt die Anzeige-Reihenfolge
   (Kacheln, Listenzeilen, laufende Nummern). Umsortieren = Einträge in

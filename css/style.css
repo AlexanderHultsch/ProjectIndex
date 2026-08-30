@@ -277,24 +277,23 @@ a {
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  /* Optical centring: the line box reserves descender space that the
-     all-caps label never uses, so the capitals themselves sit 0.125em
-     above the box centre. Symmetric padding would leave the whole
-     label looking too high, so the top gets that 0.125em added and the
-     bottom has it taken away — same total height, content centred. */
-  padding: calc(var(--space-1) + 0.125em) var(--space-3) calc(var(--space-1) - 0.125em);
+  /* line-height: 1 keeps the pill tight around the label, so the
+     symmetric padding above and below is what actually decides the
+     height. Deliberately NO hand-tuned optical offset here: how far
+     the capitals sit from the line box centre depends on the font's
+     own ascent/descent, so a fixed nudge that looks centred in one
+     font is visibly wrong in another (ui-monospace resolves to SF Mono
+     on Apple devices and to something else elsewhere). Plain centring
+     is the only thing that behaves consistently across all of them. */
+  line-height: 1;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   background: var(--color-status-bg);
   white-space: nowrap;
 }
 
-/* The coloured dot carries the status; the label stays readable.
-   align-items: center would centre the dot on the em box, which
-   includes descender space the all-caps label never uses — the dot
-   then reads as sitting too low. Nudging it up by 0.125em puts it on
-   the optical centre of the capitals instead. In em, so it holds if
-   the badge font size changes. */
+/* The coloured dot carries the status; the label stays readable. */
 .project-status::before {
   content: "";
   width: 6px;
@@ -302,7 +301,6 @@ a {
   border-radius: var(--radius-full);
   background: currentColor;
   flex-shrink: 0;
-  transform: translateY(-0.125em);
 }
 
 .project-media .project-status {
@@ -311,16 +309,18 @@ a {
   right: var(--space-3);
 }
 
+/* Class names come from the status text, lowercased and hyphenated
+   (see statusMarkup in js/main.js): "In Progress" -> .status-in-progress */
 .status-stable {
   color: var(--color-status-stable);
 }
 
-.status-active {
-  color: var(--color-status-active);
+.status-in-progress {
+  color: var(--color-status-in-progress);
 }
 
-.status-paused {
-  color: var(--color-status-paused);
+.status-on-hold {
+  color: var(--color-status-on-hold);
 }
 
 .project-card .project-body {
