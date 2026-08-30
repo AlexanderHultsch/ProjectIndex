@@ -113,9 +113,10 @@ Nur minimale Effekte (schlank, aber schön).
 - **Status-Badge** (v1.2): kleines Label oben rechts auf dem Kachelbild,
   farbiger Punkt + Text. Drei Zustände: `Stable` (fertig, läuft, keine
   aktive Arbeit geplant), `In Progress` (wird gerade bearbeitet),
-  `On Hold` (unfertig, bewusst pausiert). Erscheint auch in der List-Ansicht neben
-  dem Projektnamen — bei mehrteiligen Projekten nur in der ersten Zeile,
-  nicht pro Unternummer. Farben sind Tokens (`--color-status-*`)
+  `On Hold` (unfertig, bewusst pausiert). Erscheint auch in der
+  List-Ansicht in einer eigenen Spalte (siehe 6.3) — bei mehrteiligen
+  Projekten nur in der ersten Zeile, nicht pro Unternummer. Farben sind
+  Tokens (`--color-status-*`)
 - Klick auf Kachel-Chip → externer Link (Subdomain, GitHub-Repo, oder
   anderer Hosting-Ort, je nach Projekt)
 - Ein Projekt kann mehrere Teile in unterschiedlichen Kategorien haben
@@ -149,8 +150,11 @@ maßgebliche, aktuelle Feld-Referenz). Kurzfassung:
   der Datei verschieben, sonst nichts.
 - Teil (`parts[]`): `category` (`Website` | `Code` | `CAD`),
   `short_description`, `link`, `repo_url`
-- Ein Teil ohne `link`/`repo_url` (`""`) wird als "coming soon"
-  gerendert statt als toter Link.
+- Ein Teil ohne `link`/`repo_url` (`""`) wird als reiner Text statt als
+  toter Link gerendert — optisch aber wie die anderen Chips. Ob ein
+  Projekt unfertig ist, sagt allein das Status-Badge (früher gab es
+  zusätzlich eine ausgegraute "coming soon"-Darstellung; die war nach
+  Einführung des Status-Badges redundant und wurde entfernt).
 - Teilen sich mehrere Teile denselben `repo_url`, erscheinen sie auf
   der Bug-Report-Seite nur einmal.
 

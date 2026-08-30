@@ -76,14 +76,15 @@
       return Boolean(part.repo_url) && part.repo_url !== primaryHref(part);
     }
 
-    /* A part with no link and no repo yet renders as inert text
-       (class="is-disabled") instead of a dead link — see .is-disabled
-       in style.css for the "coming soon" treatment. */
+    /* A part with nothing to link to yet renders as a plain span rather
+       than an anchor — an empty href would be a dead link that just
+       reloads the page. It is styled the same either way; the status
+       badge is what tells you the project isn't finished. */
     function chipMarkup(part) {
       var href = primaryHref(part);
       var html = href
         ? '<a class="part-chip" href="' + href + '" target="_blank" rel="noopener" data-category="' + part.category + '">' + part.category + "</a>"
-        : '<span class="part-chip is-disabled" data-category="' + part.category + '">' + part.category + "</span>";
+        : '<span class="part-chip" data-category="' + part.category + '">' + part.category + "</span>";
       if (hasSeparateRepo(part)) {
         html += '<a class="part-chip" href="' + part.repo_url + '" target="_blank" rel="noopener" data-category="' +
           part.category + '">Code</a>';
@@ -149,7 +150,6 @@
         '<td class="col-status">' + cellMarkup(part, statusCell) + "</td>" +
         '<td class="col-description">' + cellMarkup(part, part.short_description) + "</td>";
       row.dataset.category = part.category;
-      if (!primaryHref(part)) row.classList.add("is-disabled");
       return row;
     }
 

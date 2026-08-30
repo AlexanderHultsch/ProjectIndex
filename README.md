@@ -80,7 +80,8 @@ enclosure) just gets more than one entry in `parts` — one per category.
 It then automatically shows up as sub-numbered rows in the list view
 (e.g. "2.1", "2.2") and as multiple link chips on its grid tile. Leave
 `link` (and/or `repo_url`) as `""` for a part that isn't published
-yet — it renders as "coming soon" instead of a broken link.
+yet — the chip renders as plain text instead of a dead link. Use
+`status` to communicate that a project isn't finished.
 
 No HTML needs to change — the grid, the index/list view, and the bug
 report page all render from this array.

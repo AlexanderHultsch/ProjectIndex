@@ -362,10 +362,6 @@ a.part-chip:hover {
   border-color: var(--color-accent);
 }
 
-.part-chip.is-disabled {
-  color: var(--color-text-muted);
-}
-
 /* ---------------------------------------------------------------- */
 /* List / index view                                                 */
 /* ---------------------------------------------------------------- */
@@ -405,19 +401,6 @@ a.part-chip:hover {
 .projects-list tbody .cell-link {
   display: block;
   padding: var(--space-4) var(--space-3);
-}
-
-.projects-list tbody tr.is-disabled {
-  color: var(--color-text-muted);
-}
-
-.projects-list tbody tr.is-disabled .col-description .cell-link::after {
-  content: " — coming soon";
-  opacity: 0.7;
-}
-
-.projects-list tbody tr.is-disabled .col-category {
-  color: var(--color-text-muted);
 }
 
 /* Secondary "Repo" link inline next to the category cell's main link.

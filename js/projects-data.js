@@ -49,8 +49,9 @@
     link              Where this part's link goes: a subdomain, GitHub
                        repo, or a platform listing (Printables,
                        Thingiverse, etc.). Leave "" if there's nothing to
-                       link to yet — it will show as "coming soon"
-                       instead of a broken link.
+                       link to yet — the chip is then rendered as plain
+                       text instead of a dead link. Use `status` to say
+                       that a project isn't finished.
     repo_url          GitHub repo URL for this part, used to build the
                        "New Issue" link on bug-report.html. Leave ""
                        if this part has no repo (e.g. a physical print
