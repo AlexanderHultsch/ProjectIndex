@@ -138,14 +138,12 @@
       categoryCell = '<div class="category-cell-inner">' + categoryCell + "</div>";
       /* Status badge only on a project's first row, so a multi-part
          project doesn't repeat it on every sub-numbered row. */
-      var projectCell = cellMarkup(part, project.title);
-      if (!subIndex || subIndex === 1) {
-        projectCell = '<div class="project-cell-inner">' + projectCell + statusMarkup(project) + "</div>";
-      }
+      var statusCell = !subIndex || subIndex === 1 ? statusMarkup(project) : "";
       row.innerHTML =
         '<td class="col-no">' + cellMarkup(part, number) + "</td>" +
         '<td class="col-category">' + categoryCell + "</td>" +
-        '<td class="col-project">' + projectCell + "</td>" +
+        '<td class="col-project">' + cellMarkup(part, project.title) + "</td>" +
+        '<td class="col-status">' + cellMarkup(part, statusCell) + "</td>" +
         '<td class="col-description">' + cellMarkup(part, part.short_description) + "</td>";
       row.dataset.category = part.category;
       if (!primaryHref(part)) row.classList.add("is-disabled");

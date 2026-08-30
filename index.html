@@ -53,17 +53,22 @@
 
         <ul class="projects-grid" id="projects-grid"></ul>
 
-        <table class="projects-list" id="projects-list" hidden>
-          <thead>
-            <tr>
-              <th class="col-no">No.</th>
-              <th class="col-category">Category</th>
-              <th class="col-project">Project</th>
-              <th class="col-description">Description</th>
-            </tr>
-          </thead>
-          <tbody id="projects-list-body"></tbody>
-        </table>
+        <!-- Wrapper so a wide table scrolls inside itself on narrow
+             screens instead of making the whole page scroll sideways. -->
+        <div class="projects-list-wrap">
+          <table class="projects-list" id="projects-list" hidden>
+            <thead>
+              <tr>
+                <th class="col-no">No.</th>
+                <th class="col-category">Category</th>
+                <th class="col-project">Project</th>
+                <th class="col-status">Status</th>
+                <th class="col-description">Description</th>
+              </tr>
+            </thead>
+            <tbody id="projects-list-body"></tbody>
+          </table>
+        </div>
       </section>
     </div>
   </main>

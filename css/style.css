@@ -370,6 +370,12 @@ a.part-chip:hover {
 /* List / index view                                                 */
 /* ---------------------------------------------------------------- */
 
+/* On narrow screens the table is wider than the viewport; it scrolls
+   inside this wrapper so the page itself never scrolls sideways. */
+.projects-list-wrap {
+  overflow-x: auto;
+}
+
 .projects-list {
   width: 100%;
   border-collapse: collapse;
@@ -440,12 +446,13 @@ a.part-chip:hover {
   font-weight: 600;
 }
 
-/* Same badge in the list view, inline next to the project name.
-   No background here — it isn't sitting on an image. */
-.project-cell-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+/* Status gets its own column so the badges line up regardless of how
+   long the project names are. width: 1% + nowrap makes the column
+   shrink to fit its content. No background here — unlike on a tile,
+   the badge isn't sitting on top of an image. */
+.projects-list .col-status {
+  width: 1%;
+  white-space: nowrap;
 }
 
 .projects-list .project-status {
@@ -652,6 +659,11 @@ a.part-chip:hover {
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: var(--space-2);
+    /* The tabs must not push the page wider than the viewport. Flex
+       stretch alone doesn't constrain them here, so pin the width to
+       the container and let the row scroll inside itself instead. */
+    width: 100%;
+    min-width: 0;
   }
 
   .view-toggle {
