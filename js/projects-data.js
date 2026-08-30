@@ -65,20 +65,6 @@ const STATUSES = ["Stable", "Active", "Paused"];
 
 const PROJECTS = [
   {
-    title: "Bring2Bring!",
-    status: "Stable",
-    short_description: "A private digital cookbook that turns recipes into shopping lists. Choose your servings, send the correctly scaled ingredients to Bring! with one tap, and keep all your favorite dishes in one place.",
-    image: "images/bring2bring.svg",
-    parts: [
-      {
-        category: "Website",
-        short_description: "A private digital cookbook that turns recipes into shopping lists. Choose your servings, send the correctly scaled ingredients to Bring! with one tap, and keep all your favorite dishes in one place.",
-        link: "https://bring2bring.ahultsch.com/",
-        repo_url: "https://github.com/AlexanderHultsch/Bring2Bring",
-      },
-    ],
-  },
-  {
     title: "Tipsy Trails",
     status: "Active",
     short_description: "A location-based exploration game for Karlsruhe. The whole city starts hidden under fog—you clear it by walking through it. Bars stay invisible until you come within 100 m, then they're yours forever: check in, stay 20 minutes, and you've mastered one. Track how much of each district and the city as a whole you've uncovered.",
@@ -94,7 +80,7 @@ const PROJECTS = [
   },
   {
     title: "Wine Cashing",
-    status: "Stable",
+    status: "Active",
     short_description: "A real-world treasure hunt where the reward is a bottle of wine. Create your own wine routes, invite friends with a share code, and use the bottle-shaped compass, distance indicator, and hints to track down hidden bottles together.",
     image: "images/wine-cashing.svg",
     parts: [
@@ -103,6 +89,20 @@ const PROJECTS = [
         short_description: "A real-world treasure hunt where the reward is a bottle of wine. Create your own wine routes, invite friends with a share code, and use the bottle-shaped compass, distance indicator, and hints to track down hidden bottles together.",
         link: "https://winecashing.ahultsch.com/",
         repo_url: "https://github.com/AlexanderHultsch/WineCashing",
+      },
+    ],
+  },
+  {
+    title: "Bring2Bring!",
+    status: "Active",
+    short_description: "A private digital cookbook that turns recipes into shopping lists. Choose your servings, send the correctly scaled ingredients to Bring! with one tap, and keep all your favorite dishes in one place.",
+    image: "images/bring2bring.svg",
+    parts: [
+      {
+        category: "Website",
+        short_description: "A private digital cookbook that turns recipes into shopping lists. Choose your servings, send the correctly scaled ingredients to Bring! with one tap, and keep all your favorite dishes in one place.",
+        link: "https://bring2bring.ahultsch.com/",
+        repo_url: "https://github.com/AlexanderHultsch/Bring2Bring",
       },
     ],
   },
@@ -122,7 +122,7 @@ const PROJECTS = [
   },
   {
     title: "SmartTank",
-    status: "Stable",
+    status: "Paused",
     short_description: "A small RC tank — Bluetooth Xbox-controller control, a live camera on a movable tower, and every mechanical part 3D-printable at home.",
     image: "images/smart-tank.svg",
     parts: [
@@ -144,7 +144,7 @@ const PROJECTS = [
   },
   {
     title: "AirQuality",
-    status: "Stable",
+    status: "Paused",
     short_description: "A smart Raspberry Pi-powered air quality monitor built with industrial-grade sensors and a custom 3D-printed enclosure. It measures everything from CO₂ and particulate matter to VOCs, temperature, and humidity, while continuously analyzing trends, displaying live ratings, and warning when air quality drops.",
     image: "images/air-quality.svg",
     parts: [
@@ -167,7 +167,7 @@ const PROJECTS = [
   },
   {
     title: "PiMultiServiceServer",
-    status: "Active",
+    status: "Stable",
     short_description: "The infrastructure running the Raspberry Pi that hosts these projects.",
     image: "images/pi-multi-service-server.svg",
     parts: [
@@ -181,7 +181,7 @@ const PROJECTS = [
   },
   {
     title: "ProjectIndex",
-    status: "Active",
+    status: "Stable",
     short_description: "The website you're looking at right now. It brings all of my projects together in one place, making them easy to browse, explore, and discover—whether it's a web app, a script, or something that came off a 3D printer.",
     image: "images/project-index.svg",
     parts: [

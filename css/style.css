@@ -284,7 +284,12 @@ a {
   white-space: nowrap;
 }
 
-/* The coloured dot carries the status; the label stays readable. */
+/* The coloured dot carries the status; the label stays readable.
+   align-items: center would centre the dot on the em box, which
+   includes descender space the all-caps label never uses — the dot
+   then reads as sitting too low. Nudging it up by 0.125em puts it on
+   the optical centre of the capitals instead. In em, so it holds if
+   the badge font size changes. */
 .project-status::before {
   content: "";
   width: 6px;
@@ -292,6 +297,7 @@ a {
   border-radius: var(--radius-full);
   background: currentColor;
   flex-shrink: 0;
+  transform: translateY(-0.125em);
 }
 
 .project-media .project-status {
